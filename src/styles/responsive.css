@@ -1,0 +1,582 @@
+/* =====================================================
+   تحسينات Mobile Responsiveness
+   ===================================================== */
+
+/* متغيرات CSS للـ Responsive */
+:root {
+    --mobile-padding: 1rem;
+    --tablet-padding: 1.5rem;
+    --desktop-padding: 2rem;
+    --sidebar-width: 280px;
+    --sidebar-collapsed-width: 80px;
+    --header-height: 64px;
+    --mobile-header-height: 56px;
+}
+
+/* =====================================================
+   Base Mobile Styles
+   ===================================================== */
+
+/* تحسين الـ Touch */
+@media (hover: none) and (pointer: coarse) {
+
+    button,
+    a,
+    .clickable {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+        /* منع zoom على iOS */
+    }
+}
+
+/* =====================================================
+   Mobile First Breakpoints
+   ===================================================== */
+
+/* Extra Small (< 480px) - الهواتف الصغيرة */
+@media (max-width: 479px) {
+    .container {
+        padding: 0.75rem;
+    }
+
+    .card {
+        padding: 1rem;
+        border-radius: 0.75rem;
+    }
+
+    .page-title {
+        font-size: 1.25rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btn-group {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .modal-content {
+        margin: 0.5rem;
+        max-height: calc(100vh - 1rem);
+    }
+
+    .table-responsive {
+        font-size: 0.75rem;
+    }
+
+    .hide-xs {
+        display: none !important;
+    }
+}
+
+/* Small (480px - 639px) - الهواتف */
+@media (min-width: 480px) and (max-width: 639px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .hide-sm {
+        display: none !important;
+    }
+}
+
+/* Medium (640px - 767px) - الهواتف الكبيرة */
+@media (min-width: 640px) and (max-width: 767px) {
+    .container {
+        padding: 1.25rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hide-md {
+        display: none !important;
+    }
+}
+
+/* Tablet (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .sidebar {
+        width: var(--sidebar-collapsed-width);
+    }
+
+    .sidebar:hover {
+        width: var(--sidebar-width);
+    }
+
+    .hide-tablet {
+        display: none !important;
+    }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+    .container {
+        padding: 2rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .hide-desktop {
+        display: none !important;
+    }
+}
+
+/* Large Desktop (1280px+) */
+@media (min-width: 1280px) {
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* =====================================================
+   Sidebar Responsive
+   ===================================================== */
+
+/* Mobile Sidebar */
+@media (max-width: 767px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 85%;
+        max-width: 320px;
+        height: 100vh;
+        z-index: 100;
+        transition: right 0.3s ease;
+        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar.open {
+        right: 0;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 99;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .sidebar-overlay.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .main-content {
+        margin-right: 0 !important;
+        width: 100% !important;
+    }
+
+    .mobile-menu-btn {
+        display: flex !important;
+    }
+}
+
+/* Tablet Sidebar */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .sidebar {
+        width: var(--sidebar-collapsed-width);
+    }
+
+    .sidebar .nav-text {
+        display: none;
+    }
+
+    .sidebar:hover {
+        width: var(--sidebar-width);
+    }
+
+    .sidebar:hover .nav-text {
+        display: block;
+    }
+
+    .main-content {
+        margin-right: var(--sidebar-collapsed-width);
+    }
+}
+
+/* Desktop Sidebar */
+@media (min-width: 1024px) {
+    .sidebar {
+        width: var(--sidebar-width);
+    }
+
+    .main-content {
+        margin-right: var(--sidebar-width);
+    }
+
+    .mobile-menu-btn {
+        display: none !important;
+    }
+}
+
+/* =====================================================
+   Tables Responsive
+   ===================================================== */
+
+@media (max-width: 767px) {
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-responsive table {
+        min-width: 600px;
+    }
+
+    /* Card-style table for mobile */
+    .table-cards tbody tr {
+        display: block;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        background: white;
+        border-radius: 0.75rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .table-cards tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border: none;
+    }
+
+    .table-cards tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #6b7280;
+    }
+
+    .table-cards thead {
+        display: none;
+    }
+}
+
+/* =====================================================
+   Forms Responsive
+   ===================================================== */
+
+@media (max-width: 639px) {
+    .form-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        gap: 0.75rem;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}
+
+/* =====================================================
+   Modals Responsive
+   ===================================================== */
+
+@media (max-width: 639px) {
+    .modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .modal-content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        border-radius: 1.5rem 1.5rem 0 0;
+        max-height: 90vh;
+    }
+
+    .modal-header {
+        padding: 1rem;
+        position: sticky;
+        top: 0;
+        background: white;
+        z-index: 10;
+    }
+
+    .modal-body {
+        padding: 1rem;
+        overflow-y: auto;
+    }
+
+    .modal-footer {
+        padding: 1rem;
+        position: sticky;
+        bottom: 0;
+        background: white;
+        border-top: 1px solid #e5e7eb;
+    }
+}
+
+/* =====================================================
+   Charts Responsive
+   ===================================================== */
+
+@media (max-width: 639px) {
+    .chart-container {
+        height: 250px !important;
+    }
+
+    .recharts-legend-wrapper {
+        font-size: 0.75rem;
+    }
+}
+
+/* =====================================================
+   Navigation Responsive
+   ===================================================== */
+
+@media (max-width: 767px) {
+    .bottom-nav {
+        display: flex !important;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        border-top: 1px solid #e5e7eb;
+        padding: 0.5rem;
+        z-index: 50;
+        justify-content: space-around;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .bottom-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.5rem;
+        color: #6b7280;
+        font-size: 0.75rem;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .bottom-nav-item.active {
+        color: #3b82f6;
+    }
+
+    .bottom-nav-item svg {
+        width: 24px;
+        height: 24px;
+        margin-bottom: 0.25rem;
+    }
+
+    /* إضافة padding للمحتوى */
+    .main-content {
+        padding-bottom: 80px !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .bottom-nav {
+        display: none !important;
+    }
+}
+
+/* =====================================================
+   Cards Grid Responsive
+   ===================================================== */
+
+.cards-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (max-width: 479px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* =====================================================
+   Utility Classes
+   ===================================================== */
+
+/* Spacing */
+.p-responsive {
+    padding: var(--mobile-padding);
+}
+
+@media (min-width: 768px) {
+    .p-responsive {
+        padding: var(--tablet-padding);
+    }
+}
+
+@media (min-width: 1024px) {
+    .p-responsive {
+        padding: var(--desktop-padding);
+    }
+}
+
+/* Text */
+.text-responsive {
+    font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+    .text-responsive {
+        font-size: 1rem;
+    }
+}
+
+/* Flex Direction */
+.flex-col-mobile {
+    flex-direction: column;
+}
+
+@media (min-width: 768px) {
+    .flex-col-mobile {
+        flex-direction: row;
+    }
+}
+
+/* Gap */
+.gap-responsive {
+    gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .gap-responsive {
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .gap-responsive {
+        gap: 1.5rem;
+    }
+}
+
+/* =====================================================
+   Safe Area (للأجهزة ذات النوتش)
+   ===================================================== */
+
+@supports (padding: max(0px)) {
+    .safe-area-top {
+        padding-top: max(1rem, env(safe-area-inset-top));
+    }
+
+    .safe-area-bottom {
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .safe-area-left {
+        padding-left: max(1rem, env(safe-area-inset-left));
+    }
+
+    .safe-area-right {
+        padding-right: max(1rem, env(safe-area-inset-right));
+    }
+}
+
+/* =====================================================
+   Print Styles
+   ===================================================== */
+
+@media print {
+
+    .sidebar,
+    .bottom-nav,
+    .no-print {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #e5e7eb !important;
+    }
+}
+
+/* =====================================================
+   Animations للـ Mobile
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* تحسين الأداء على Mobile */
+@media (max-width: 767px) {
+    .animate-on-scroll {
+        animation: none !important;
+    }
+
+    .parallax {
+        transform: none !important;
+    }
+}

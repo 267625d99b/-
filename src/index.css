@@ -1,0 +1,613 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* الألوان الأساسية */
+  --color-primary: #2563eb;
+  --color-secondary: #7c3aed;
+  --color-accent: #10b981;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+  
+  /* RGB versions */
+  --color-primary-rgb: 37, 99, 235;
+  --color-secondary-rgb: 124, 58, 237;
+  --color-accent-rgb: 16, 185, 129;
+  
+  /* ألوان الخلفية */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  
+  /* ألوان النصوص */
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  
+  /* ألوان الحدود */
+  --border-light: #e5e7eb;
+  --border-medium: #d1d5db;
+  
+  /* الشريط الجانبي */
+  --sidebar-bg: #1e293b;
+  --sidebar-text: #e2e8f0;
+  --sidebar-hover: #334155;
+  --sidebar-active: #3b82f6;
+  
+  /* الهيدر */
+  --header-bg: #ffffff;
+  --header-text: #1f2937;
+  
+  /* البطاقات */
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --card-shadow: rgba(0, 0, 0, 0.1);
+  
+  /* حجم الخط - يتم تحديثه من إعدادات النظام */
+  --app-font-size: 16px;
+  --base-font-size: 16px;
+  
+  /* كثافة العرض - يتم تحديثها من إعدادات النظام */
+  --app-padding: 1rem;
+  --app-gap: 1rem;
+  --card-padding: 1.5rem;
+  
+  /* الرسوم المتحركة */
+  --animation-duration: 0.3s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  font-size: var(--app-font-size, 16px);
+  transition: background-color 0.3s ease, color 0.3s ease, font-size 0.3s ease;
+}
+
+/* تطبيق كثافة العرض على البطاقات */
+.card {
+  padding: var(--card-padding, 1.5rem) !important;
+}
+
+/* تطبيق المسافات */
+.space-y-6 > * + * {
+  margin-top: var(--app-gap, 1.5rem);
+}
+
+/* إيقاف الرسوم المتحركة */
+.no-animations * {
+  animation-duration: 0s !important;
+  transition-duration: 0s !important;
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg text-white;
+    background-color: var(--color-primary) !important;
+  }
+  
+  .btn-primary:hover {
+    filter: brightness(0.9);
+  }
+  
+  .btn-secondary {
+    @apply px-4 py-2 rounded-lg transition-all duration-200;
+    background-color: var(--bg-tertiary) !important;
+    color: var(--text-secondary) !important;
+  }
+  
+  .btn-secondary:hover {
+    filter: brightness(0.95);
+  }
+  
+  .btn-success {
+    @apply px-4 py-2 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg text-white;
+    background-color: var(--color-success) !important;
+  }
+  
+  .btn-danger {
+    @apply px-4 py-2 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg text-white;
+    background-color: var(--color-danger) !important;
+  }
+  
+  .btn-warning {
+    @apply px-4 py-2 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg text-white;
+    background-color: var(--color-warning) !important;
+  }
+  
+  .card {
+    @apply rounded-xl shadow-md p-6 hover:shadow-lg transition-all duration-300;
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    color: var(--text-primary) !important;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-2 rounded-lg outline-none transition-all;
+    background-color: var(--bg-primary) !important;
+    border: 1px solid var(--border-medium) !important;
+    color: var(--text-primary) !important;
+  }
+  
+  .input-field:focus {
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.1);
+  }
+  
+  .input-field::placeholder {
+    color: var(--text-muted) !important;
+  }
+}
+
+/* ===== تطبيق الألوان على كل العناصر ===== */
+
+/* الخلفيات */
+.bg-white {
+  background-color: var(--card-bg) !important;
+}
+
+.bg-gray-50 {
+  background-color: var(--bg-secondary) !important;
+}
+
+.bg-gray-100 {
+  background-color: var(--bg-tertiary) !important;
+}
+
+.bg-gray-200 {
+  background-color: var(--bg-tertiary) !important;
+}
+
+/* النصوص */
+.text-gray-900 {
+  color: var(--text-primary) !important;
+}
+
+.text-gray-800 {
+  color: var(--text-primary) !important;
+}
+
+.text-gray-700 {
+  color: var(--text-secondary) !important;
+}
+
+.text-gray-600 {
+  color: var(--text-secondary) !important;
+}
+
+.text-gray-500 {
+  color: var(--text-muted) !important;
+}
+
+.text-gray-400 {
+  color: var(--text-muted) !important;
+}
+
+/* الحدود */
+.border-gray-100 {
+  border-color: var(--border-light) !important;
+}
+
+.border-gray-200 {
+  border-color: var(--border-light) !important;
+}
+
+.border-gray-300 {
+  border-color: var(--border-medium) !important;
+}
+
+.divide-gray-200 > * + * {
+  border-color: var(--border-light) !important;
+}
+
+.divide-y > * + * {
+  border-color: var(--border-light) !important;
+}
+
+/* الجداول */
+table {
+  background-color: var(--card-bg) !important;
+}
+
+table thead {
+  background-color: var(--bg-tertiary) !important;
+}
+
+table thead th {
+  color: var(--text-primary) !important;
+}
+
+table tbody tr {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-light) !important;
+}
+
+table tbody tr:hover {
+  background-color: var(--bg-secondary) !important;
+}
+
+table tbody td {
+  color: var(--text-secondary) !important;
+  border-color: var(--border-light) !important;
+}
+
+/* حقول الإدخال */
+input, textarea, select {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-medium) !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--color-primary) !important;
+  outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* القوائم المنسدلة */
+select option {
+  background-color: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+/* المودالات */
+.modal-content, [role="dialog"] > div {
+  background-color: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+/* البطاقات والعناصر المرنة */
+.rounded-xl, .rounded-lg, .rounded-2xl {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* الشريط الجانبي */
+.sidebar {
+  background-color: var(--sidebar-bg) !important;
+  color: var(--sidebar-text) !important;
+}
+
+/* الهيدر */
+.header, header {
+  background-color: var(--header-bg) !important;
+  color: var(--header-text) !important;
+}
+
+/* ===== ألوان الحالات ===== */
+.bg-green-50, .bg-green-100 {
+  background-color: rgba(34, 197, 94, 0.1) !important;
+}
+
+.bg-red-50, .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
+.bg-yellow-50, .bg-yellow-100 {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+.bg-blue-50, .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+.bg-purple-50, .bg-purple-100 {
+  background-color: rgba(139, 92, 246, 0.1) !important;
+}
+
+/* ===== hover states ===== */
+.hover\:bg-gray-50:hover {
+  background-color: var(--bg-secondary) !important;
+}
+
+.hover\:bg-gray-100:hover {
+  background-color: var(--bg-tertiary) !important;
+}
+
+/* ===== شريط التمرير ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ===== الطباعة ===== */
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+  
+  .sidebar, .header, .no-print {
+    display: none !important;
+  }
+  
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+    background-color: white !important;
+  }
+}
+
+/* ===== تأثيرات إضافية ===== */
+.shadow-theme {
+  box-shadow: 0 4px 6px -1px var(--card-shadow), 0 2px 4px -1px var(--card-shadow);
+}
+
+.shadow-theme-lg {
+  box-shadow: 0 10px 15px -3px var(--card-shadow), 0 4px 6px -2px var(--card-shadow);
+}
+
+/* ===== تحسينات للوضع الداكن ===== */
+body.dark-mode .shadow-md,
+body.dark-mode .shadow-lg,
+body.dark-mode .shadow-xl {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ===== الأيقونات ===== */
+.text-primary-600, .text-primary-500 {
+  color: var(--color-primary) !important;
+}
+
+/* ===== الروابط ===== */
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  filter: brightness(0.8);
+}
+
+/* ===== التوست والإشعارات ===== */
+.Toastify__toast {
+  background-color: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ===== الـ Badges ===== */
+.badge {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== تحسين التحولات ===== */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in-out;
+}
+
+/* استثناء بعض العناصر من التحولات */
+button, a, input, textarea, select {
+  transition-duration: 0.2s;
+}
+
+/* ===== إصلاح البطاقات مع gradient ===== */
+.bg-gradient-to-br.from-white {
+  background: var(--card-bg) !important;
+}
+
+.from-white.to-gray-50 {
+  background: var(--card-bg) !important;
+}
+
+/* ===== تحسينات إضافية للوضع الداكن ===== */
+body.dark-mode .from-white,
+body.dark-mode .to-gray-50,
+body.dark-mode .bg-gradient-to-br.from-white {
+  --tw-gradient-from: var(--card-bg) !important;
+  --tw-gradient-to: var(--bg-tertiary) !important;
+}
+
+/* ===== إصلاح الـ hover في الوضع الداكن ===== */
+body.dark-mode .hover\:bg-green-50:hover,
+body.dark-mode .hover\:bg-blue-50:hover,
+body.dark-mode .hover\:bg-red-50:hover {
+  background-color: var(--bg-tertiary) !important;
+}
+
+/* ===== تحسين المودالات ===== */
+[role="dialog"],
+.modal,
+.fixed.inset-0 > div {
+  color: var(--text-primary);
+}
+
+[role="dialog"] .bg-white,
+.modal .bg-white {
+  background-color: var(--card-bg) !important;
+}
+
+/* ===== تحسين الـ Dropdowns ===== */
+.dropdown-menu,
+[role="listbox"],
+[role="menu"] {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-medium) !important;
+}
+
+/* ===== تحسين الـ Tooltips ===== */
+[role="tooltip"] {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ===== إصلاح شامل للبطاقات ===== */
+[class*="from-white"][class*="to-gray"] {
+  background: var(--card-bg) !important;
+}
+
+/* ===== تطبيق الثيم على جميع العناصر ===== */
+.themed-card {
+  background-color: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+  color: var(--text-primary) !important;
+}
+
+.themed-text {
+  color: var(--text-primary) !important;
+}
+
+.themed-text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.themed-bg {
+  background-color: var(--bg-primary) !important;
+}
+
+.themed-bg-secondary {
+  background-color: var(--bg-secondary) !important;
+}
+
+.themed-border {
+  border-color: var(--border-light) !important;
+}
+
+/* ===== إصلاح الـ Modals ===== */
+.fixed.inset-0.bg-black {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+.fixed.inset-0 .bg-white,
+.fixed.inset-0 [class*="bg-white"] {
+  background-color: var(--card-bg) !important;
+}
+
+/* ===== إصلاح الـ Pagination ===== */
+.pagination button {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border-light) !important;
+}
+
+.pagination button.active,
+.pagination button:hover {
+  background-color: var(--color-primary) !important;
+  color: white !important;
+}
+
+/* ===== إصلاح الـ Tabs ===== */
+[role="tablist"] {
+  background-color: var(--bg-tertiary) !important;
+}
+
+[role="tab"] {
+  color: var(--text-secondary) !important;
+}
+
+[role="tab"][aria-selected="true"] {
+  background-color: var(--card-bg) !important;
+  color: var(--color-primary) !important;
+}
+
+/* ===== إصلاح الـ Alerts ===== */
+.alert {
+  background-color: var(--bg-tertiary) !important;
+  border-color: var(--border-light) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ===== إصلاح الـ Empty States ===== */
+.empty-state {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-muted) !important;
+}
+
+/* ===== تحسين الـ Charts ===== */
+.recharts-wrapper {
+  background-color: transparent !important;
+}
+
+.recharts-cartesian-grid line {
+  stroke: var(--border-light) !important;
+}
+
+.recharts-text {
+  fill: var(--text-secondary) !important;
+}
+
+/* ===== إصلاح الـ Calendar ===== */
+.calendar {
+  background-color: var(--card-bg) !important;
+}
+
+.calendar-day {
+  color: var(--text-primary) !important;
+}
+
+.calendar-day:hover {
+  background-color: var(--bg-tertiary) !important;
+}
+
+/* ===== تحسين الـ Loading States ===== */
+.animate-spin {
+  color: var(--color-primary) !important;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-secondary) 50%, var(--bg-tertiary) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ===== تحسين الـ Badges في الوضع الداكن ===== */
+body.dark-mode .bg-gray-100 {
+  background-color: var(--bg-tertiary) !important;
+}
+
+body.dark-mode .text-gray-700 {
+  color: var(--text-secondary) !important;
+}
+
+/* ===== إصلاح الـ Borders ===== */
+.border {
+  border-color: var(--border-light) !important;
+}
+
+.border-t, .border-b, .border-l, .border-r {
+  border-color: var(--border-light) !important;
+}
+
+/* ===== تحسين الـ Focus States ===== */
+*:focus-visible {
+  outline: 2px solid var(--color-primary) !important;
+  outline-offset: 2px;
+}
+
+/* ===== إصلاح الـ Ring ===== */
+.ring-primary-500, .focus\:ring-primary-500:focus {
+  --tw-ring-color: var(--color-primary) !important;
+}

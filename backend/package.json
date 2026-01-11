@@ -1,0 +1,53 @@
+{
+  "name": "driver-management-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Driver Management System",
+  "main": "server-postgres.js",
+  "scripts": {
+    "start": "node server-postgres.js",
+    "dev": "nodemon server-postgres.js",
+    "start:sqlite": "node server-sqlite.js",
+    "dev:sqlite": "nodemon server-sqlite.js",
+    "start:postgres": "node server-postgres.js",
+    "dev:postgres": "nodemon server-postgres.js",
+    "init-db": "node scripts/init-postgres.js",
+    "init-postgres": "node scripts/init-postgres.js",
+    "migrate": "node scripts/init-postgres.js",
+    "clear-data": "node scripts/clearAllData.js",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js",
+    "backup:list": "node scripts/restore.js list"
+  },
+  "keywords": [
+    "driver",
+    "management",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^12.5.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.5.1",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.6.5",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^7.0.11",
+    "pg": "^8.11.3",
+    "qrcode": "^1.5.4",
+    "sanitize-html": "^2.17.0",
+    "speakeasy": "^2.0.0",
+    "web-push": "^3.6.7",
+    "xss": "^1.0.15"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
